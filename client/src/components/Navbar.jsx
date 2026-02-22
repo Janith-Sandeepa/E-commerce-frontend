@@ -4,9 +4,11 @@ import { assets } from '../assets/assets.js';
 import { useAppContext } from '../context/AppContext.jsx';
 
 const Navbar = () => {
+  
   const [open, setOpen] = useState(false);
 
   const { user, setUser, setShowUserLogin, navigate } = useAppContext();
+  const [openProfile, setOpenProfile] = useState(false);
 
   const logout = () => {
     setUser(null);
@@ -17,7 +19,7 @@ const Navbar = () => {
     <nav className="flex items-center justify-between px-6 md:px-16 lg:px-24 xl:px-32 py-4 border-b border-gray-300 bg-white relative transition-all">
 
       {/* Logo */}
-      <NavLink to="/">
+      <NavLink to="/" onClick={()=>setOpen(false)}>
         <img src={assets.logo} alt="GreenCart Logo" className="w-32 md:w-40 lg:w-48" />
       </NavLink>
 
@@ -38,7 +40,7 @@ const Navbar = () => {
         </div>
 
         {/* Cart */}
-        <div className="relative cursor-pointer">
+        <div onClick={()=> navigate("/cart")} className="relative cursor-pointer">
           <img src={assets.nav_cart_icon} alt="Cart" className="w-6 opacity-80" />
           <span className="absolute -top-2 -right-3 text-xs text-white bg-primary w-[18px] h-[18px] flex items-center justify-center rounded-full">
             1
@@ -53,13 +55,40 @@ const Navbar = () => {
           >
             Login
           </button>
+        
         ) : (
-          <button
-            onClick={logout}
-            className="cursor-pointer px-8 py-2 bg-primary hover:bg-primary-dull transition text-white rounded-full"
-          >
-            Logout
-          </button>
+      <div className="relative z-50">
+        <img
+          src={assets.profile_icon}
+          alt="Profile"
+          onClick={() => setOpenProfile(!openProfile)}
+          className="w-8 h-8 rounded-full cursor-pointer"
+        />
+
+        {openProfile && (
+          <ul className="absolute top-10 right-0 bg-white shadow border border-gray-200 py-2 w-32 rounded-md text-sm z-50">
+            <li
+              onClick={() => {
+                navigate('/my-orders');
+                setOpenProfile(false);
+              }}
+              className="p-1.5 pl-3 hover:bg-primary/10 cursor-pointer"
+            >
+              My Orders
+            </li>
+            <li
+              onClick={() => {
+                logout();
+                setOpenProfile(false);
+              }}
+              className="p-1.5 pl-3 hover:bg-primary/10 cursor-pointer"
+            >
+              Logout
+            </li>
+          </ul>
+        )}
+      </div>
+
         )}
       </div>
 

@@ -1,13 +1,69 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <!-- Basic -->
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Title & SEO -->
+    <title>GreenCart – Fresh Grocery Delivery</title>
+    <meta
+      name="description"
+      content="GreenCart offers fresh groceries delivered fast and safely to your doorstep. Shop fruits, vegetables, and daily essentials online."
+    />
+    <meta name="keywords" content="online grocery, fresh vegetables, grocery delivery, GreenCart" />
+    <meta name="author" content="GreenCart" />
+
+    <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>GreenCart</title>
+
+    <!-- Preload LCP Banner Image -->
+    <link
+      rel="preload"
+      as="image"
+      href="/assets/main_banner_bg.webp"
+      fetchpriority="high"
+    />
+
+    <!-- Open Graph (Facebook, WhatsApp) -->
+    <meta property="og:title" content="GreenCart – Fresh Grocery Delivery" />
+    <meta
+      property="og:description"
+      content="Order fresh groceries online with fast and safe delivery."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/assets/main_banner_bg.webp" />
+    <meta property="og:url" content="https://yourdomain.com" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="GreenCart – Fresh Grocery Delivery" />
+    <meta
+      name="twitter:description"
+      content="Fresh groceries delivered fast & safely."
+    />
+    <meta name="twitter:image" content="/assets/main_banner_bg.webp" />
+
+    <!-- Performance -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   </head>
+
   <body>
     <div id="root"></div>
+
+    <!-- App entry -->
     <script type="module" src="/src/main.jsx"></script>
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Store",
+        "name": "GreenCart",
+        "description": "Online grocery delivery service",
+        "url": "https://yourdomain.com",
+        "sameAs": []
+      }
+    </script>
   </body>
 </html>

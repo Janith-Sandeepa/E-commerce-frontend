@@ -12,3 +12,35 @@
     --color-primary: #4fbf8b;
     --color-primary-dull: #44a07c;
 }
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+.animate-slideUp {
+  animation: slideUp 0.9s ease-out forwards;
+}
+.animate-slideUp-delay {
+  animation: slideUp 0.9s ease-out 0.3s forwards;
+}

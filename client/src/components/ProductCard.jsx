@@ -4,7 +4,7 @@ import { useAppContext } from "../context/AppContext";
 import { getRandomRating } from "../utils/utils";
 
 const ProductCard = ({ product }) => {
-  const { currency, addToCart, cartItems } = useAppContext();
+  const { currency, addToCart, increaseQty, decreaseQty, cartItems } = useAppContext();
 
   if (!product) return null;
 
@@ -42,11 +42,7 @@ const ProductCard = ({ product }) => {
               <img
                 key={i}
                 className="w-3.5 h-3.5"
-                src={
-                  i < Math.round(rating)
-                    ? assets.star_icon
-                    : assets.star_dull_icon
-                }
+                src={i < Math.round(rating) ? assets.star_icon : assets.star_dull_icon}
                 alt="star"
               />
             ))}
@@ -57,24 +53,39 @@ const ProductCard = ({ product }) => {
 
         {/* Price & Cart */}
         <div className="flex items-end justify-between mt-3">
-          <p className="md:text-xl text-base font-medium text-indigo-500">
+          <p className="md:text-xl text-base font-medium text-primary">
             {currency}{product.offerPrice}{" "}
             <span className="text-gray-500/60 md:text-sm text-xs line-through">
               {currency}{product.price}
             </span>
           </p>
 
+          {/* ✅ Add / + / − Buttons */}
           {quantity === 0 ? (
             <button
-              onClick={() => addToCart(product._id)}
-              className="flex items-center gap-1 bg-indigo-100 border border-indigo-300 md:w-20 w-16 h-[34px] rounded text-indigo-600 font-medium"
+              onClick={(e) => e.stopPropagation() ||addToCart(product._id)}
+              className="flex items-center gap-1 bg-primary/10 border border-primary/40 md:w-20 w-16 h-[34px] rounded text-primary font-medium"
+            
+              
             >
               <img src={assets.cart_icon} alt="cart" />
               Add
             </button>
           ) : (
-            <div className="flex items-center justify-center md:w-20 w-16 h-[34px] bg-indigo-500/25 rounded">
+            <div className="flex items-center justify-between md:w-20 w-16 h-[34px] bg-primary/25 rounded px-2">
+              <button
+                onClick={() => decreaseQty(product._id)}
+                className="text-lg font-bold text-primary"
+              >
+                -
+              </button>
               <span>{quantity}</span>
+              <button
+                onClick={() => increaseQty(product._id)}
+                className="text-lg font-bold text-primary"
+              >
+                +
+              </button>
             </div>
           )}
         </div>
